@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f4f4f9; padding: 50px; display: flex; justify-content: center; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; width: 400px; }
+        h2 { color: #e74c3c; margin-top: 0; }
+        .btn-yes { background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 10px; }
+        .btn-no { background: #eee; color: #333; text-decoration: none; padding: 10px 20px; border-radius: 5px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>⚠️ Czy na pewno zwolnić?</h2>
+        <p>Pracownik: <strong>{{ pracownik.imie }}</strong></p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <a href="/lista/" class="btn-no">Anuluj</a>
+            <button type="submit" class="btn-yes">Tak, usuń</button>
+        </form>
+    </div>
+</body>
+</html>

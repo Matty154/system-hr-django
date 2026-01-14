@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel HR</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 900px;
+        }
+        h1 { color: #333; margin: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background-color: #007AFF; color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #ddd; color: #555; }
+        tr:hover { background-color: #f1f1f1; }
+        .money { font-weight: bold; color: #2ecc71; }
+        
+        /* Przyciski */
+        .btn-add { background: #007AFF; color: white; padding: 10px 20px; text-decoration: none; border-radius: 20px; font-weight: bold; font-size: 14px; }
+        
+        .btn-edit { color: #f39c12; text-decoration: none; border: 1px solid #f39c12; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; margin-right: 5px; }
+        .btn-edit:hover { background: #f39c12; color: white; }
+        
+        .btn-delete { color: #e74c3c; text-decoration: none; border: 1px solid #e74c3c; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+        .btn-delete:hover { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1>💼 Lista Płac 2026</h1>
+            <a href="/dodaj/" class="btn-add">+ Dodaj Osobę</a>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Pracownik</th>
+                    <th>Stanowisko</th>
+                    <th>Wypłata (Netto)</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in pracownicy %}
+                <tr>
+                    <td>{{ p.imie }}</td>
+                    <td>{{ p.stanowisko }}</td>
+                    <td class="money">{{ p.netto }} PLN</td>
+                    <td>
+                        <a href="/edytuj/{{ p.id }}/" class="btn-edit">✏️ Edytuj</a>
+                        <a href="/usun/{{ p.id }}/" class="btn-delete">🗑️ Usuń</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
